@@ -155,7 +155,7 @@ fun MoeMemosTheme(
     }
 
     MaterialExpressiveTheme(
-            colorScheme = colorScheme,
+            colorScheme = colorScheme.withAppTheme(darkTheme),
             motionScheme = MotionScheme.expressive(),
             content = content
     )

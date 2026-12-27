@@ -290,10 +290,11 @@ fun SettingsPage(
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                    ThemeSettingItem(shapes = ListItemDefaults.segmentedShapes(index = 0, count = 5))
                     SettingItem(
                         icon = Icons.Outlined.Language,
                         text = R.string.language.string,
-                        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 4),
+                        shapes = ListItemDefaults.segmentedShapes(index = 1, count = 5),
                         trailingIcon = {
                             Text(
                                 text = AppLanguage.options.firstOrNull { it.tag == selectedLanguage }?.displayName
