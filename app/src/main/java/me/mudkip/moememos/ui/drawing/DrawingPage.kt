@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -63,10 +64,11 @@ fun DrawingPage(viewModel: DrawingViewModel, onSaved: (Uri) -> Unit, onClose: ()
     val hasStrokes = document.strokes.isNotEmpty()
     val snackbarState = remember { SnackbarHostState() }
     val saveFailedMessage = stringResource(R.string.drawing_save_failed)
+    val loadFailedMessage = stringResource(R.string.drawing_load_failed)
     var showExitDialog by rememberSaveable { mutableStateOf(false) }
 
     fun close() {
-        if (hasStrokes) showExitDialog = true else onClose()
+        if (viewModel.canSave) showExitDialog = true else onClose()
     }
 
     LaunchedEffect(viewModel.savedUri) {
@@ -77,6 +79,9 @@ fun DrawingPage(viewModel: DrawingViewModel, onSaved: (Uri) -> Unit, onClose: ()
             snackbarState.showSnackbar(saveFailedMessage)
             viewModel.saveFailed = false
         }
+    }
+    LaunchedEffect(viewModel.loadFailed) {
+        if (viewModel.loadFailed) snackbarState.showSnackbar(loadFailedMessage, duration = SnackbarDuration.Indefinite)
     }
     BackHandler(onBack = ::close)
 
@@ -121,7 +126,7 @@ fun DrawingPage(viewModel: DrawingViewModel, onSaved: (Uri) -> Unit, onClose: ()
                     }
                     ActionIconButton(
                         label = stringResource(R.string.drawing_done),
-                        enabled = hasStrokes && !viewModel.saving,
+                        enabled = viewModel.canSave,
                         onClick = viewModel::save
                     ) {
                         Icon(Icons.Filled.Check, contentDescription = null)
@@ -132,6 +137,8 @@ fun DrawingPage(viewModel: DrawingViewModel, onSaved: (Uri) -> Unit, onClose: ()
         bottomBar = { PenBar(viewModel) },
         snackbarHost = { SnackbarHost(snackbarState) }
     ) { innerPadding ->
+        // Nothing to draw on until the image is there.
+        if (viewModel.loading || viewModel.loadFailed) return@Scaffold
         AndroidView(
             modifier = Modifier
                 .padding(innerPadding)
@@ -145,6 +152,7 @@ fun DrawingPage(viewModel: DrawingViewModel, onSaved: (Uri) -> Unit, onClose: ()
                 view.penWidth = viewModel.penWidth
                 view.erasing = viewModel.erasing
                 view.fingerDraws = viewModel.fingerDraws
+                view.pageImage = viewModel.pageImage
                 // Read here so that undo, redo and clear redraw the view.
                 document.strokes
                 view.invalidate()

@@ -34,6 +34,15 @@ class InkView(context: Context, private val document: InkDocument) : View(contex
     var fingerDraws = false
     var onPenDetected: () -> Unit = {}
 
+    /** Picture to draw on, or null for a blank page. */
+    var pageImage: Bitmap? = null
+        set(value) {
+            if (field !== value) {
+                field = value
+                cachedStrokes = null
+            }
+        }
+
     private val renderer = InkRenderer()
     private var mode = Mode.NONE
     private var activePointerId = MotionEvent.INVALID_POINTER_ID
@@ -87,6 +96,7 @@ class InkView(context: Context, private val document: InkDocument) : View(contex
         } else {
             canvas.drawColor(Color.WHITE)
             canvas.toPageUnits()
+            pageImage?.let { renderer.drawPageImage(canvas, it) }
             val visibleBottom = pageOffset + height / unitScale
             strokes.forEach {
                 if (it.bottom >= pageOffset && it.top <= visibleBottom) renderer.draw(canvas, it)
@@ -185,7 +195,7 @@ class InkView(context: Context, private val document: InkDocument) : View(contex
             Mode.SCROLL -> {
                 val y = event.getY(index)
                 // Down to a blank page below the last stroke.
-                val limit = document.contentBottom.coerceIn(0f, MAX_SCROLL)
+                val limit = maxOf(document.contentBottom, pageImage?.pageHeight ?: 0f).coerceIn(0f, MAX_SCROLL)
                 pageOffset = (pageOffset - (y - lastScrollY) / unitScale).coerceIn(0f, maxOf(limit, pageOffset))
                 lastScrollY = y
             }

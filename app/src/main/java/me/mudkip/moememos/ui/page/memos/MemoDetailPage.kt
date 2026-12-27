@@ -49,11 +49,9 @@ import me.mudkip.moememos.ext.icon
 import me.mudkip.moememos.ext.popBackStackIfLifecycleIsResumed
 import me.mudkip.moememos.ext.string
 import me.mudkip.moememos.ext.titleResource
-import me.mudkip.moememos.ui.component.MemoContent
 import me.mudkip.moememos.ui.component.MemosCardActionButton
 import me.mudkip.moememos.ui.component.ViewerFontSizeButton
-import me.mudkip.moememos.ui.util.ScaledText
-import me.mudkip.moememos.ui.util.rememberDisplaySettings
+import me.mudkip.moememos.ui.component.ViewerMemoContent
 import me.mudkip.moememos.viewmodel.LocalMemos
 import me.mudkip.moememos.viewmodel.LocalUserState
 
@@ -78,7 +76,6 @@ internal fun MemoDetailContent(memoIdentifier: String, onBack: () -> Unit) {
     val userStateViewModel = LocalUserState.current
     val currentAccount by userStateViewModel.currentAccount.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val displaySettings by rememberDisplaySettings()
     val memo = remember(memosViewModel.memos.toList(), memoIdentifier) {
         memosViewModel.memos.firstOrNull { it.identifier == memoIdentifier }
     }
@@ -101,10 +98,8 @@ internal fun MemoDetailContent(memoIdentifier: String, onBack: () -> Unit) {
                     }
                 },
                 actions = {
-                    if (memo != null) {
-                        ViewerFontSizeButton(displaySettings.viewerFontPercent)
-                        MemosCardActionButton(memo)
-                    }
+                    if (memo != null) ViewerFontSizeButton()
+                    memo?.let { MemosCardActionButton(it) }
                 }
             )
         }
@@ -167,28 +162,26 @@ internal fun MemoDetailContent(memoIdentifier: String, onBack: () -> Unit) {
                 }
             }
 
-            ScaledText(displaySettings.viewerFontPercent) {
-                MemoContent(
-                    memo = memo,
-                    selectable = true,
-                    checkboxChange = { checked, startOffset, endOffset ->
-                        scope.launch {
-                            var text = memo.content.substring(startOffset, endOffset)
-                            text = if (checked) {
-                                text.replace("[ ]", "[x]")
-                            } else {
-                                text.replace("[x]", "[ ]")
-                            }
-                            memosViewModel.editMemo(
-                                memo.identifier,
-                                memo.content.replaceRange(startOffset, endOffset, text),
-                                memo.resources,
-                                memo.visibility
-                            )
+            ViewerMemoContent(
+                memo = memo,
+                selectable = true,
+                checkboxChange = { checked, startOffset, endOffset ->
+                    scope.launch {
+                        var text = memo.content.substring(startOffset, endOffset)
+                        text = if (checked) {
+                            text.replace("[ ]", "[x]")
+                        } else {
+                            text.replace("[x]", "[ ]")
                         }
+                        memosViewModel.editMemo(
+                            memo.identifier,
+                            memo.content.replaceRange(startOffset, endOffset, text),
+                            memo.resources,
+                            memo.visibility
+                        )
                     }
-                )
-            }
+                }
+            )
 
             Spacer(modifier = Modifier.height(innerPadding.calculateBottomPadding()))
         }

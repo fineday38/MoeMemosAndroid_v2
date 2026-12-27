@@ -27,20 +27,22 @@ import me.mudkip.moememos.data.model.DEFAULT_VIEWER_FONT_PERCENT
 import me.mudkip.moememos.data.model.MAX_VIEWER_FONT_PERCENT
 import me.mudkip.moememos.data.model.MIN_VIEWER_FONT_PERCENT
 import me.mudkip.moememos.data.model.VIEWER_FONT_PERCENT_STEP
-import me.mudkip.moememos.data.model.withViewerFontPercent
-import me.mudkip.moememos.ext.settingsDataStore
+import me.mudkip.moememos.data.model.updateDisplaySettings
 import me.mudkip.moememos.ext.string
+import me.mudkip.moememos.ui.util.rememberDisplaySettings
 
 /** Top bar action to change the memo viewer's text size. Tapping the percentage resets it. */
 @Composable
-fun ViewerFontSizeButton(percent: Int) {
+fun ViewerFontSizeButton() {
+    val settings by rememberDisplaySettings()
+    val percent = settings.viewerFontPercent
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var expanded by remember { mutableStateOf(false) }
 
     fun update(transform: (Int) -> Int) {
         scope.launch {
-            context.settingsDataStore.updateData { it.withViewerFontPercent(transform(it.viewerFontPercent)) }
+            context.updateDisplaySettings { it.withViewerFontPercent(transform(it.viewerFontPercent)) }
         }
     }
 

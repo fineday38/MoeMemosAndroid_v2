@@ -69,10 +69,20 @@ class InkDocument {
     private var undoSteps by mutableStateOf(emptyList<List<InkStroke>>())
     private var redoSteps by mutableStateOf(emptyList<List<InkStroke>>())
     private var beforeErase: List<InkStroke>? = null
+    private var original by mutableStateOf(strokes)
 
     val canUndo: Boolean get() = undoSteps.isNotEmpty()
     val canRedo: Boolean get() = redoSteps.isNotEmpty()
+    val isModified: Boolean get() = strokes !== original
     val contentBottom: Float get() = strokes.maxOfOrNull { it.bottom } ?: 0f
+
+    /** Starts from an existing drawing. */
+    fun load(existing: List<InkStroke>) {
+        strokes = existing
+        original = existing
+        undoSteps = emptyList()
+        redoSteps = emptyList()
+    }
 
     fun add(stroke: InkStroke) = change(strokes, strokes + stroke)
 

@@ -11,19 +11,19 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.onEach
-import me.mudkip.moememos.data.model.Settings
-import me.mudkip.moememos.ext.settingsDataStore
+import me.mudkip.moememos.data.model.DisplaySettings
+import me.mudkip.moememos.data.model.displaySettings
 
 // Last settings seen by this process, so a newly opened page does not flash the default layout
 // before the data store emits.
 @Volatile
-private var lastKnownSettings = Settings()
+private var lastKnownSettings = DisplaySettings()
 
 @Composable
-fun rememberDisplaySettings(): State<Settings> {
+fun rememberDisplaySettings(): State<DisplaySettings> {
     val context = LocalContext.current
     val flow = remember(context) {
-        context.settingsDataStore.data.onEach { lastKnownSettings = it }
+        context.displaySettings.onEach { lastKnownSettings = it }
     }
     return flow.collectAsStateWithLifecycle(initialValue = lastKnownSettings)
 }

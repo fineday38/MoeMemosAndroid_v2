@@ -79,6 +79,19 @@ class InkDocumentTest {
     }
 
     @Test
+    fun loadedDrawingIsModifiedOnlyWhileItDiffers() {
+        val document = InkDocument()
+        document.load(listOf(line(10f)))
+        assertFalse(document.isModified)
+        assertFalse(document.canUndo)
+
+        document.add(line(20f))
+        assertTrue(document.isModified)
+        document.undo()
+        assertFalse(document.isModified)
+    }
+
+    @Test
     fun clearCanBeUndone() {
         val document = InkDocument()
         document.add(line(10f))

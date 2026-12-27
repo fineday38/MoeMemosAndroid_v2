@@ -31,13 +31,16 @@ import kotlinx.coroutines.launch
 import me.mudkip.moememos.R
 import me.mudkip.moememos.data.local.entity.ResourceEntity
 import me.mudkip.moememos.ext.string
+import me.mudkip.moememos.ui.drawing.EditDrawingMenuItem
+import me.mudkip.moememos.ui.drawing.OpenDrawing
 import me.mudkip.moememos.viewmodel.LocalUserState
 import me.mudkip.moememos.viewmodel.MemoInputViewModel
 
 @Composable
 fun InputImage(
     resource: ResourceEntity,
-    inputViewModel: MemoInputViewModel
+    inputViewModel: MemoInputViewModel,
+    openDrawing: OpenDrawing
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -74,6 +77,7 @@ fun InputImage(
             onDismissRequest = { menuExpanded = false },
             properties = PopupProperties(focusable = false)
         ) {
+            EditDrawingMenuItem(resource, openDrawing) { menuExpanded = false }
             DropdownMenuItem(
                 text = { Text(R.string.remove.string) },
                 onClick = {

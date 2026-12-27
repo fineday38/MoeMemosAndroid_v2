@@ -10,7 +10,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import me.mudkip.moememos.R
-import me.mudkip.moememos.ext.settingsDataStore
+import me.mudkip.moememos.data.model.updateDisplaySettings
 import me.mudkip.moememos.ext.string
 import me.mudkip.moememos.ui.util.rememberDisplaySettings
 
@@ -26,7 +26,7 @@ fun MemoListLayoutButton() {
         label = if (compact) R.string.show_as_cards.string else R.string.show_as_list.string,
         onClick = {
             scope.launch {
-                context.settingsDataStore.updateData { it.copy(compactMemoList = !compact) }
+                context.updateDisplaySettings { it.copy(compactMemoList = !compact) }
             }
         }
     ) {

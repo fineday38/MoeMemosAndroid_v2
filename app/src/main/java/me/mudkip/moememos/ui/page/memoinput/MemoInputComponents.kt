@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Attachment
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.Draw
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.FormatBold
 import androidx.compose.material.icons.outlined.FormatItalic
@@ -81,6 +80,8 @@ import me.mudkip.moememos.ext.titleResource
 import me.mudkip.moememos.ui.component.ActionIconButton
 import me.mudkip.moememos.ui.component.Attachment
 import me.mudkip.moememos.ui.component.InputImage
+import me.mudkip.moememos.ui.drawing.DrawButton
+import me.mudkip.moememos.ui.drawing.OpenDrawing
 import me.mudkip.moememos.ui.component.MemoLocationRow
 import me.mudkip.moememos.viewmodel.MemoInputViewModel
 import java.time.Instant
@@ -180,7 +181,7 @@ internal fun MemoInputBottomBar(
     onPickImage: () -> Unit,
     onPickAttachment: () -> Unit,
     onTakePhoto: () -> Unit,
-    onDraw: () -> Unit,
+    openDrawing: OpenDrawing,
     onFormat: (MarkdownFormat) -> Unit,
     showDate: Boolean = false,
     onDateClick: () -> Unit = {},
@@ -253,9 +254,7 @@ internal fun MemoInputBottomBar(
                         Icon(Icons.Outlined.CheckBox, contentDescription = stringResource(R.string.add_task))
                     }
 
-                    ActionIconButton(label = stringResource(R.string.drawing), onClick = onDraw) {
-                        Icon(Icons.Outlined.Draw, contentDescription = stringResource(R.string.drawing))
-                    }
+                    DrawButton(openDrawing)
 
                     ActionIconButton(label = stringResource(R.string.add_image), onClick = onPickImage) {
                         Icon(Icons.Outlined.Image, contentDescription = stringResource(R.string.add_image))
@@ -301,6 +300,7 @@ internal fun MemoInputEditor(
     onDroppedText: (String) -> Unit,
     uploadResources: List<ResourceEntity>,
     inputViewModel: MemoInputViewModel,
+    openDrawing: OpenDrawing,
     date: Instant? = null,
     onDateClick: () -> Unit = {},
     onDateClear: (() -> Unit)? = null,
@@ -380,7 +380,7 @@ internal fun MemoInputEditor(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(imageResources, key = { it.identifier }) { resource ->
-                    InputImage(resource = resource, inputViewModel = inputViewModel)
+                    InputImage(resource = resource, inputViewModel = inputViewModel, openDrawing = openDrawing)
                 }
             }
         }

@@ -14,6 +14,9 @@
 
     <!-- Drawing page -->
     <string name="drawing" translatable="false">Drawing</string>
+    <string name="drawing_edit" translatable="false">Edit drawing</string>
+    <string name="drawing_on_image" translatable="false">Draw on image</string>
+    <string name="drawing_load_failed" translatable="false">Could not open the image</string>
     <string name="drawing_done" translatable="false">Add to memo</string>
     <string name="drawing_undo" translatable="false">Undo</string>
     <string name="drawing_redo" translatable="false">Redo</string>

@@ -222,7 +222,7 @@ private fun AttachmentChip(
     }
 }
 
-private suspend fun resolveAttachmentFile(
+internal suspend fun resolveAttachmentFile(
     context: Context,
     resource: ResourceRepresentable,
     okHttpClient: OkHttpClient,
