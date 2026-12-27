@@ -32,6 +32,7 @@ import me.mudkip.moememos.data.model.Account
 import me.mudkip.moememos.data.model.homeHeaderTitle
 import me.mudkip.moememos.ext.navigateSingleTop
 import me.mudkip.moememos.ext.string
+import me.mudkip.moememos.ui.component.MemoListLayoutButton
 import me.mudkip.moememos.ui.component.SyncStatusBadge
 import me.mudkip.moememos.ui.page.common.AppRoute
 import me.mudkip.moememos.ui.page.common.LocalRootNavBackStack
@@ -121,6 +122,7 @@ private fun MemosHomePageContent(
                             }
                         )
                     }
+                    MemoListLayoutButton()
                     ActionIconButton(label = R.string.search.string, onClick = {
                         backStack.add(AppRoute.Search)
                     }) {

@@ -2,4 +2,13 @@
 <resources>
     <!-- Launcher name of this personal build, kept apart from strings.xml to avoid upstream merge conflicts. -->
     <string name="personal_app_name" translatable="false">MoeMemos CJ</string>
+
+    <!-- Memo list layout and viewer text size -->
+    <string name="show_as_list" translatable="false">Show as list</string>
+    <string name="show_as_cards" translatable="false">Show as cards</string>
+    <string name="untitled_memo" translatable="false">(No text)</string>
+    <string name="pinned_memo" translatable="false">Pinned</string>
+    <string name="viewer_font_size" translatable="false">Text size</string>
+    <string name="viewer_font_smaller" translatable="false">Smaller text</string>
+    <string name="viewer_font_larger" translatable="false">Larger text</string>
 </resources>

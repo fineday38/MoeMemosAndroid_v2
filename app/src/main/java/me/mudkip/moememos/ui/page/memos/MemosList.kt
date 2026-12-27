@@ -29,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -37,14 +36,14 @@ import me.mudkip.moememos.R
 import me.mudkip.moememos.data.local.entity.MemoEntity
 import me.mudkip.moememos.data.model.Account
 import me.mudkip.moememos.data.model.MemoEditGesture
-import me.mudkip.moememos.data.model.Settings
-import me.mudkip.moememos.ext.settingsDataStore
 import me.mudkip.moememos.ext.string
 import me.mudkip.moememos.ui.component.ArchivedMemoCard
+import me.mudkip.moememos.ui.component.MemoListRow
 import me.mudkip.moememos.ui.component.MemosCard
 import me.mudkip.moememos.ui.page.common.AppRoute
 import me.mudkip.moememos.ui.page.common.LocalRootNavBackStack
 import me.mudkip.moememos.ui.util.edgeToEdgeContentPadding
+import me.mudkip.moememos.ui.util.rememberDisplaySettings
 import me.mudkip.moememos.util.hasCustomTag
 import me.mudkip.moememos.util.memoMatchesSearch
 import me.mudkip.moememos.viewmodel.LocalMemos
@@ -65,12 +64,11 @@ fun MemosList(
     onMemoClick: ((String) -> Unit)? = null,
     archivedResults: List<MemoEntity> = emptyList(),
 ) {
-    val context = LocalContext.current
     val backStack = LocalRootNavBackStack.current
     val viewModel = LocalMemos.current
     val userStateViewModel = LocalUserState.current
     val currentAccount by userStateViewModel.currentAccount.collectAsStateWithLifecycle()
-    val settings by context.settingsDataStore.data.collectAsStateWithLifecycle(initialValue = Settings())
+    val settings by rememberDisplaySettings()
     val editGesture = settings.usersList
         .firstOrNull { it.accountKey == settings.currentUser }
         ?.settings
@@ -155,13 +153,23 @@ fun MemosList(
                 }
             }
             items(filteredMemos, key = { it.identifier }) { memo ->
+                val openMemo: (MemoEntity) -> Unit = { selectedMemo ->
+                    if (onMemoClick != null) {
+                        onMemoClick(selectedMemo.identifier)
+                    } else backStack.add(AppRoute.MemoDetail(selectedMemo.identifier))
+                }
+                if (settings.compactMemoList) {
+                    MemoListRow(
+                        memo = memo,
+                        onClick = openMemo,
+                        editGesture = editGesture ?: MemoEditGesture.NONE,
+                        showSyncStatus = currentAccount !is Account.Local,
+                    )
+                    return@items
+                }
                 MemosCard(
                     memo = memo,
-                    onClick = { selectedMemo ->
-                        if (onMemoClick != null) {
-                            onMemoClick(selectedMemo.identifier)
-                        } else backStack.add(AppRoute.MemoDetail(selectedMemo.identifier))
-                    },
+                    onClick = openMemo,
                     editGesture = editGesture ?: MemoEditGesture.NONE,
                     previewMode = true,
                     showSyncStatus = currentAccount !is Account.Local,

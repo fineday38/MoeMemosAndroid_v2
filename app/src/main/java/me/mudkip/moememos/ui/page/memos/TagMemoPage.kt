@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import me.mudkip.moememos.R
 import me.mudkip.moememos.ext.navigateSingleTop
 import me.mudkip.moememos.ext.string
+import me.mudkip.moememos.ui.component.MemoListLayoutButton
 import me.mudkip.moememos.ui.page.common.AppRoute
 
 @Composable
@@ -54,6 +55,7 @@ private fun TagMemoPageContent(
                         }
                     }
                 },
+                actions = { MemoListLayoutButton() },
             )
         },
 
