@@ -29,6 +29,7 @@ import coil3.compose.AsyncImage
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import me.mudkip.moememos.R
 import me.mudkip.moememos.data.api.MemosProfile
+import me.mudkip.moememos.data.model.Account
 import me.mudkip.moememos.data.model.MemosAccount
 import me.mudkip.moememos.data.model.displayTitle
 import me.mudkip.moememos.ext.string
@@ -137,6 +138,8 @@ fun MemosAccountPage(
                 }
             }
         }
+
+        item { AccountPinOption(Account.MemosV1(account).accountKey()) }
 
         item {
             FilledTonalButton(

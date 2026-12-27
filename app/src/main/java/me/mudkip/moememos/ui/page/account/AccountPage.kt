@@ -76,6 +76,7 @@ fun AccountPage(
     val isLocalAccount = selectedAccountKey == Account.Local().accountKey() || selectedAccount is Account.Local
     val showSwitchAccountButton = selectedAccountKey != currentAccount?.accountKey()
     val coroutineScope = rememberCoroutineScope()
+    val pinGate = rememberAccountPinGate()
     val accounts by userStateViewModel.accounts.collectAsStateWithLifecycle()
     val transferTargets = accounts.filter { it !is Account.Local }
     var transferInProgress by remember { mutableStateOf(false) }
@@ -112,6 +113,7 @@ fun AccountPage(
                 backupInProgress = viewModel.backupBusy,
                 onSwitchAccount = {
                     coroutineScope.launch {
+                        if (!pinGate.confirm(selectedAccountKey)) return@launch
                         userStateViewModel.switchAccount(selectedAccountKey)
                             .onSuccess {
                                 backStack.popBackStackIfLifecycleIsResumed(lifecycleOwner)
@@ -119,8 +121,9 @@ fun AccountPage(
                     }
                 },
                 onTransferLocalMemos = { target ->
-                    transferInProgress = true
                     coroutineScope.launch {
+                        if (!pinGate.confirm(target.accountKey())) return@launch
+                        transferInProgress = true
                         val result = viewModel.transferLocalMemos(target.accountKey())
                         transferInProgress = false
                         result.onSuccess { count ->
@@ -161,6 +164,7 @@ fun AccountPage(
                 showSwitchAccountButton = showSwitchAccountButton,
                 onSwitchAccount = {
                     coroutineScope.launch {
+                        if (!pinGate.confirm(selectedAccountKey)) return@launch
                         userStateViewModel.switchAccount(selectedAccountKey)
                             .onSuccess {
                                 backStack.popBackStackIfLifecycleIsResumed(lifecycleOwner)
@@ -169,7 +173,9 @@ fun AccountPage(
                 },
                 onSignOut = {
                     coroutineScope.launch {
+                        if (!pinGate.confirmSignOut(selectedAccountKey, currentAccount?.accountKey(), accounts)) return@launch
                         userStateViewModel.logout(selectedAccountKey)
+                        pinGate.forget(selectedAccountKey)
                         if (userStateViewModel.currentAccount.first() == null) {
                             backStack.replaceAll(AppRoute.AddAccount)
                         } else {

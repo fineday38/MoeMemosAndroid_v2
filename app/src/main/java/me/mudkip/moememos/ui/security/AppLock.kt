@@ -212,7 +212,7 @@ fun AppLockGate(
 
     val locked = appLockEnabled && (!AppLockSession.isUnlocked || pendingTimeoutLock)
     if (!locked) {
-        content()
+        AccountPinLock(settings.currentUser, content)
         return
     }
 

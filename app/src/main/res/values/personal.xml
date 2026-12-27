@@ -32,4 +32,21 @@
     <string name="drawing_medium" translatable="false">Medium</string>
     <string name="drawing_thick" translatable="false">Thick</string>
     <string name="drawing_save_failed" translatable="false">Could not save the drawing</string>
+
+    <!-- Account PIN -->
+    <string name="account_pin" translatable="false">PIN lock</string>
+    <string name="account_pin_summary" translatable="false">Ask for a 4-digit PIN when switching or returning to this account</string>
+    <string name="account_pin_grace" translatable="false">Ask again after</string>
+    <string name="account_pin_grace_summary" translatable="false">Time away from the app before the PIN is needed</string>
+    <string name="account_pin_grace_seconds" translatable="false">%1$d s</string>
+    <string name="account_pin_needs_screen_lock" translatable="false">Set up a screen lock on this phone first</string>
+    <string name="account_pin_digits" translatable="false">4 digits</string>
+    <string name="account_pin_enter" translatable="false">Enter PIN</string>
+    <string name="account_pin_new" translatable="false">New PIN</string>
+    <string name="account_pin_repeat" translatable="false">Enter the PIN again</string>
+    <string name="account_pin_wrong" translatable="false">Wrong PIN</string>
+    <string name="account_pin_mismatch" translatable="false">The PINs did not match. Enter a new PIN.</string>
+    <string name="account_pin_locked" translatable="false">Too many attempts. Try again in %1$d s.</string>
+    <string name="account_pin_forgot" translatable="false">Forgot PIN?</string>
+    <string name="account_pin_forgot_summary" translatable="false">Unlock with your screen lock to remove the PIN</string>
 </resources>

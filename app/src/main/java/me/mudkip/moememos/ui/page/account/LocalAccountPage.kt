@@ -100,6 +100,8 @@ fun LocalAccountPage(
             }
         }
 
+        item { AccountPinOption(Account.Local().accountKey()) }
+
         if (transferTargets.isNotEmpty()) {
             item {
                 FilledTonalButton(
