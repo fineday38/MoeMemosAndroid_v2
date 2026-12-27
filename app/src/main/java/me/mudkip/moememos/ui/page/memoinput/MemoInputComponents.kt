@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Attachment
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckBox
+import androidx.compose.material.icons.outlined.Draw
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.FormatBold
 import androidx.compose.material.icons.outlined.FormatItalic
@@ -179,6 +180,7 @@ internal fun MemoInputBottomBar(
     onPickImage: () -> Unit,
     onPickAttachment: () -> Unit,
     onTakePhoto: () -> Unit,
+    onDraw: () -> Unit,
     onFormat: (MarkdownFormat) -> Unit,
     showDate: Boolean = false,
     onDateClick: () -> Unit = {},
@@ -249,6 +251,10 @@ internal fun MemoInputBottomBar(
 
                     ActionIconButton(label = stringResource(R.string.add_task), onClick = onToggleTodoItem) {
                         Icon(Icons.Outlined.CheckBox, contentDescription = stringResource(R.string.add_task))
+                    }
+
+                    ActionIconButton(label = stringResource(R.string.drawing), onClick = onDraw) {
+                        Icon(Icons.Outlined.Draw, contentDescription = stringResource(R.string.drawing))
                     }
 
                     ActionIconButton(label = stringResource(R.string.add_image), onClick = onPickImage) {

@@ -77,6 +77,11 @@
             android:theme="@style/Theme.MoeMemos.MediaViewer" />
 
         <activity
+            android:name=".ui.drawing.DrawingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MoeMemos" />
+
+        <activity
             android:name=".widget.MeoMemosGlanceWidgetConfigurationActivity"
             android:exported="true"
             android:theme="@style/Theme.MoeMemos">

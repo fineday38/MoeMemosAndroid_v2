@@ -30,6 +30,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +60,7 @@ import me.mudkip.moememos.ext.popBackStackIfLifecycleIsResumed
 import me.mudkip.moememos.ext.suspendOnErrorMessage
 import me.mudkip.moememos.ui.ScreenShortcuts
 import me.mudkip.moememos.ui.Shortcut
+import me.mudkip.moememos.ui.drawing.DrawMemo
 import me.mudkip.moememos.ui.page.common.LocalRootNavBackStack
 import me.mudkip.moememos.util.extractCustomTags
 import me.mudkip.moememos.viewmodel.LocalMemos
@@ -240,6 +242,16 @@ fun MemoInputPage(
         }
     }
 
+    val draw = rememberLauncherForActivityResult(DrawMemo()) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                // Folding the phone while drawing recreates this page; loading resets the attachments.
+                snapshotFlow { initialized }.first { it }
+                uploadImage(uri)
+            }
+        }
+    }
+
     val pickAttachment = rememberLauncherForActivityResult(OpenDocument()) { uri ->
         uri?.let {
             coroutineScope.launch {
@@ -318,6 +330,7 @@ fun MemoInputPage(
                         }
                     }
                 },
+                onDraw = { draw.launch(Unit) },
                 showDate = initialized,
                 onDateClick = ::openDateTimeDialog,
                 showLocation = initialized && (currentAccount is Account.Local || currentAccount is Account.MemosV1),
@@ -412,7 +425,12 @@ fun MemoInputPage(
 
     LaunchedEffect(Unit) {
         viewModel.autosaveIdentifier = autosaveIdentifier
-        viewModel.uploadResources.clear()
+        // An unsaved new memo has its attachments only here, so keep them when the page is recreated
+        // (rotation, folding). Otherwise they are loaded again below.
+        val isUnsavedNewMemo = memo == null && memoIdentifier == null && autosaveIdentifier == null
+        if (!(editorRestored && isUnsavedNewMemo)) {
+            viewModel.uploadResources.clear()
+        }
         val initialRow = memo ?: (memoIdentifier ?: autosaveIdentifier)?.let { viewModel.loadMemo(it) }
         when {
             initialRow != null -> {

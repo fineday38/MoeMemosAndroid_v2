@@ -11,4 +11,22 @@
     <string name="viewer_font_size" translatable="false">Text size</string>
     <string name="viewer_font_smaller" translatable="false">Smaller text</string>
     <string name="viewer_font_larger" translatable="false">Larger text</string>
+
+    <!-- Drawing page -->
+    <string name="drawing" translatable="false">Drawing</string>
+    <string name="drawing_done" translatable="false">Add to memo</string>
+    <string name="drawing_undo" translatable="false">Undo</string>
+    <string name="drawing_redo" translatable="false">Redo</string>
+    <string name="drawing_finger_on" translatable="false">Finger draws (tap to scroll instead)</string>
+    <string name="drawing_finger_off" translatable="false">Finger scrolls (tap to draw instead)</string>
+    <string name="drawing_eraser" translatable="false">Eraser</string>
+    <string name="drawing_clear" translatable="false">Clear page</string>
+    <string name="drawing_black" translatable="false">Black</string>
+    <string name="drawing_blue" translatable="false">Blue</string>
+    <string name="drawing_red" translatable="false">Red</string>
+    <string name="drawing_green" translatable="false">Green</string>
+    <string name="drawing_thin" translatable="false">Thin</string>
+    <string name="drawing_medium" translatable="false">Medium</string>
+    <string name="drawing_thick" translatable="false">Thick</string>
+    <string name="drawing_save_failed" translatable="false">Could not save the drawing</string>
 </resources>
