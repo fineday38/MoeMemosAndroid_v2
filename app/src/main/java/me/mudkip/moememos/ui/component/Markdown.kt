@@ -100,6 +100,7 @@ fun Markdown(
             }
         }
     }
+    val textColors = memoTextColors()
     val markdownState = rememberMarkdownState(
         content = text,
         retainState = true
@@ -126,6 +127,7 @@ fun Markdown(
             annotator = markdownAnnotator(
                 config = markdownAnnotatorConfig(eolAsNewLine = true),
                 annotate = { content, child ->
+                    if (applyTextStyleTag(content, child, textColors)) return@markdownAnnotator true
                     if (child.type != MarkdownTokenTypes.TEXT) {
                         return@markdownAnnotator false
                     }

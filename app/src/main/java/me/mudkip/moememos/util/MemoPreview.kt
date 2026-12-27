@@ -77,7 +77,10 @@ fun extractPreviewContent(markdownText: String, maxWidth: Int = PREVIEW_MAX_WIDT
     lateinit var extractBlockContent: (ASTNode) -> Boolean
 
     extractNodeContent = { child ->
-        if (isUnbreakablePreviewNode(child)) {
+        if (isTextStyleTag(markdownText, child)) {
+            result.append(markdownText, child.startOffset, child.endOffset)
+            true
+        } else if (isUnbreakablePreviewNode(child)) {
             appendUnbreakableNode(child)
         } else if (child.children.isEmpty()) {
             appendNodeText(child)

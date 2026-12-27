@@ -182,6 +182,7 @@ internal fun MemoInputBottomBar(
     onPickAttachment: () -> Unit,
     onTakePhoto: () -> Unit,
     openDrawing: OpenDrawing,
+    onEdit: ((TextFieldValue) -> TextFieldValue) -> Unit,
     onFormat: (MarkdownFormat) -> Unit,
     showDate: Boolean = false,
     onDateClick: () -> Unit = {},
@@ -282,6 +283,7 @@ internal fun MemoInputBottomBar(
 
                     Spacer(modifier = Modifier.size(4.dp))
 
+                    TextStyleButtons(onEdit)
                     FormattingButtons(onFormat = onFormat)
                 }
             }

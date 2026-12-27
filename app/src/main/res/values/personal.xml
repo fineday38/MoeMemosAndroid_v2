@@ -56,4 +56,13 @@
     <string name="app_theme_light" translatable="false">Light</string>
     <string name="app_theme_dark" translatable="false">Dark</string>
     <string name="app_theme_black" translatable="false">Black</string>
+
+    <!-- Text style -->
+    <string name="text_underline" translatable="false">Underline</string>
+    <string name="text_color" translatable="false">Text color</string>
+    <string name="text_color_default" translatable="false">Default</string>
+    <string name="text_color_red" translatable="false">Red</string>
+    <string name="text_color_orange" translatable="false">Orange</string>
+    <string name="text_color_green" translatable="false">Green</string>
+    <string name="text_color_blue" translatable="false">Blue</string>
 </resources>

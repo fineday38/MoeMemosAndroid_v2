@@ -326,6 +326,7 @@ fun MemoInputPage(
                 onDateClick = ::openDateTimeDialog,
                 showLocation = initialized && (currentAccount is Account.Local || currentAccount is Account.MemosV1),
                 onLocationClick = { showLocationDialog = true },
+                onEdit = { edit -> text = edit(text) },
                 onFormat = ::format
             )
         },

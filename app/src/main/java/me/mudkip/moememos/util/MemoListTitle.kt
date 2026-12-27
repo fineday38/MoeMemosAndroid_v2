@@ -36,5 +36,6 @@ private fun plainText(line: String): String {
         .replace(imageOrLink, "$1")
         .replace(emphasis, "$2")
         .replace(italic, "$2")
+        .let(::removeTextStyleTags)
         .trim()
 }
