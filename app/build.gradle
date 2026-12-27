@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "me.mudkip.moememos"
+        applicationId = "me.mudkip.moememos.cj"
         minSdk = 26
         targetSdk = 37
         versionCode = 54

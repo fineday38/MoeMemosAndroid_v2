@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher name of this personal build, kept apart from strings.xml to avoid upstream merge conflicts. -->
+    <string name="personal_app_name" translatable="false">MoeMemos CJ</string>
+</resources>
